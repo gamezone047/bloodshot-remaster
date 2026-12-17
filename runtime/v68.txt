@@ -1,0 +1,8 @@
+BUILD 68 - INTERNET CO-OP
+
+Both players need v68. Open BloodshotLauncher.exe on each PC before joining.
+
+- The host sends changes to the game state and the graphics the guest uses. It skips stale updates when the connection falls behind.
+- The guest sends control changes immediately. Chat history travels only when it changes.
+- Both players spend less time drawing the co-op HUD. Network audio uses lossless compression.
+- The host still controls the campaign, damage and pickups. Saves and settings stay in place.

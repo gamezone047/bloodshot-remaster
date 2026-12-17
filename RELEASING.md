@@ -31,4 +31,19 @@ The test switch uses the selected folder without saving it or opening the game. 
 
 For a change to the desktop EXE, increase the AssemblyVersion major number, build, test and attach `BloodshotLauncher.exe` to the new draft before running the publisher. Keep game-only updates on the exact same desktop binary. The launcher checks `launcher.json` on main even when the game build is unchanged.
 
-The release archive includes runtime source and licenses. This repository maintains the desktop launcher and distribution page. Keep the game development source and build tools separately backed up.
+## Runtime builds and co-op tests
+
+The [runtime directory](runtime/) tracks the modified co-op sources. Each game archive includes the full corresponding runtime source and license notices. Keep the game development source and build tools separately backed up.
+
+1. Unpack a verified Windows release into a disposable directory. Retain the original `Bloodshot` folder for comparison. Unpack its `data/licenses/runtime-source.zip` beside it. Copy the C and header files from `runtime/` into `emulators/blastem-2b2a182f4522/` in that tree. Set the version label in `bloodshot_options.h` to the target build.
+2. Use the included `tools/build_emulator.py` with Zig 0.13.0 at `tools/toolchain/ziglang/zig.exe`. Build in a clean tree so old objects are never reused. The result is `emulators/custom/blastem.exe`. For an update limited to runtime code, run the packager from this repository. For example, with `$tree` pointing to the unpacked source:
+
+```powershell
+py -3 tools/package_runtime.py "$tree\Bloodshot" $tree "$tree\release" runtime/v68.txt --build 68
+zig cc -Wall -Werror tools/check_snapshot.c -o "$tree\snapshot.exe"
+& "$tree\snapshot.exe"
+py -3 tools/check_coop.py "$tree\release\Bloodshot" "$tree\turning" --mbps 5 --delay 40
+py -3 tools/check_coop.py "$tree\release\Bloodshot" "$tree\stall" --delay 60 --jitter 14 --stall 250
+```
+
+3. Use a separate output directory for each scenario. Run `--scenario chat`, `hud`, `view`, `pause` and `levels` as well. The test uses two silent game processes and a local TCP relay. The reported queue time is simulated serialization delay, not actual player latency. Use `--baseline` only when measuring an older version that may fail to catch up.

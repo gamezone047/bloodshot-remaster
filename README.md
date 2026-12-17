@@ -14,7 +14,7 @@ A 12-level retro first-person shooter for Windows 10 and 11 (64-bit). Play solo 
 
 Open the same desktop EXE each time to check for game and launcher updates. Saves and settings stay in the game's `userdata` folder. Hold **Shift** while opening the launcher to choose a different installation. Changing folders leaves the original files in place.
 
-For co-op, both players need the same game build. See **Read me.txt** in the game folder for controls and multiplayer setup.
+**For co-op, update both PCs before connecting.** The new network protocol in v68 is incompatible with v67. See **Read me.txt** in the game folder for controls and multiplayer setup.
 
 <br clear="right">
 
