@@ -2,7 +2,7 @@
 
 A 12-level retro first-person shooter for Windows 10 and 11 (64-bit). Play solo or team up in two-player co-op.
 
-[![Download the Windows launcher](docs/download.svg)](https://github.com/gamezone047/bloodshot-remaster/releases/download/v67/BloodshotLauncher.exe)
+[![Download the Windows launcher](docs/download.svg)](https://github.com/gamezone047/bloodshot-remaster/releases/latest/download/BloodshotLauncher.exe)
 
 [Download page](https://gamezone047.github.io/bloodshot-remaster/) · [Latest release notes](https://github.com/gamezone047/bloodshot-remaster/releases/latest) · [All releases](https://github.com/gamezone047/bloodshot-remaster/releases)
 
