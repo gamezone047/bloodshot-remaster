@@ -17,7 +17,7 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("Bloodshot Remaster Launcher")]
 [assembly: AssemblyProduct("Bloodshot Remaster")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("2.0.0.0")]
 
 internal class Release {
     public int schema { get; set; }

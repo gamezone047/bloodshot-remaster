@@ -1,5 +1,7 @@
 # Bloodshot Remaster
 
+<img src="docs/bloodshot-poster.png" alt="Original Bloodshot poster" align="right" width="220">
+
 A 12-level retro first-person shooter for Windows 10 and 11 (64-bit). Play solo or team up in two-player co-op.
 
 [![Download the Windows launcher](docs/download.svg)](https://github.com/gamezone047/bloodshot-remaster/releases/latest/download/BloodshotLauncher.exe)
@@ -13,6 +15,8 @@ A 12-level retro first-person shooter for Windows 10 and 11 (64-bit). Play solo 
 Open the same desktop EXE each time to check for game and launcher updates. Saves and settings stay in the game's `userdata` folder. Hold **Shift** while opening the launcher to choose a different installation. Changing folders leaves the original files in place.
 
 For co-op, both players need the same game build. See **Read me.txt** in the game folder for controls and multiplayer setup.
+
+<br clear="right">
 
 This unofficial fan project uses a customized BlastEm runtime. The game archive includes license notices and corresponding runtime source in `data/licenses`. Original game content belongs to its respective owners.
 
