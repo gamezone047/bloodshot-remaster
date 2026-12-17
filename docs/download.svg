@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="338" height="66" viewBox="0 0 338 66">
+ <path fill="#a53626" d="M12 0H338V54L326 66H0V12Z"/>
+ <path fill="#ff6845" d="M12 0H338V50L326 62H0V12Z"/>
+ <path d="M38 18v17m-8-8 8 8 8-8M27 37v6h22v-6" fill="none" stroke="#140c15" stroke-width="3"/>
+ <text x="68" y="39" font-family="Segoe UI,Arial,sans-serif" font-weight="bold" font-size="21" fill="#140c15">Download launcher</text>
+ <path fill="#140c15" d="M284 22l8-1v9h-8zm10-1 10-2v11h-10zm-10 11h8v9l-8-1zm10 0h10v11l-10-2z"/>
+</svg>
