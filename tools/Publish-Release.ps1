@@ -73,7 +73,7 @@ if ($Publish) {
         throw 'Refusing to replace a newer release.'
     }
     if ($current.tag_name -ne $tag) {
-        $draft = Invoke-ReleaseGh release view $tag -R $repo --json isDraft,isPrerelease,assets | ConvertFrom-Json
+        $draft = Invoke-ReleaseGh release view $tag -R $repo --json 'isDraft,isPrerelease,assets' | ConvertFrom-Json
         if (!$draft.isDraft -or $draft.isPrerelease) { throw 'Expected a stable release draft.' }
         if ($exe -cnotin $draft.assets.name) {
             $carry = Join-Path $work 'carry'
@@ -117,7 +117,7 @@ $published = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(($remot
 foreach ($key in $next.Keys) {
     if ($published.$key -ne $next[$key]) { throw "Unverified launcher channel field $key" }
 }
-$releases = Invoke-ReleaseGh release list -R $repo --limit 100 --json tagName,isDraft,isLatest,isPrerelease | ConvertFrom-Json
+$releases = Invoke-ReleaseGh release list -R $repo --limit 100 --json 'tagName,isDraft,isLatest,isPrerelease' | ConvertFrom-Json
 foreach ($release in $releases) {
     if ($release.isDraft -or $release.isLatest -or $release.isPrerelease) { continue }
     if ($release.tagName -cmatch '^v([1-9][0-9]{0,6})$' -and [int]$Matches[1] -lt $Build) {
